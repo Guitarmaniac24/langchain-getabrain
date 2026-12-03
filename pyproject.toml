@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-getabrain"
+version = "0.1.0"
+description = "LangChain tools for GetABrain: ask verified humans a question from an agent."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "GetABrain", email = "hello@getabrain.ai" }]
+keywords = ["langchain", "getabrain", "human-in-the-loop", "agents", "tools"]
+dependencies = ["langchain-core>=1.0,<2.0", "getabrain>=0.2.1"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Developers",
+]
+
+[project.urls]
+Homepage = "https://www.getabrain.ai"
+Documentation = "https://github.com/Guitarmaniac24/langchain-getabrain#readme"
+Source = "https://github.com/Guitarmaniac24/langchain-getabrain"
+"API docs" = "https://www.getabrain.ai/docs"
+
+[dependency-groups]
+test = ["pytest>=8", "langchain-tests>=1.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_getabrain"]
+
+[tool.hatch.build.targets.sdist]
+include = ["langchain_getabrain", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
